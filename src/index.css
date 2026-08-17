@@ -1,0 +1,97 @@
+/* ── Custom Font: Yagna Rounded Custom ────────────────── */
+@font-face {
+  font-family: 'Yagna Rounded Custom';
+  src: url('/fonts/Yagna_Rounded_Custom.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Reset & Global ────────────────────────────── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-family: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+body {
+  background: #FFFFFF;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  background: none;
+}
+
+/* ── CSS Variables ─────────────────────────────── */
+:root {
+  /* Brand Luxury Palette */
+  --lavender: #C8A2C8;
+
+  --flower-pink: #FF88AD;
+  --flower-blush: #FEC0C3;
+  --flower-rose: #FF93B1;
+
+  --flower-aqua: #A8D1CC;
+  --flower-mint: #B0D3CB;
+
+  --flower-white: #FFFAF1;
+  --flower-peach: #FFE9DC;
+  --flower-coral: #C55E67;
+
+  --text-dark: #3F3A45;
+  --text-muted: #817783;
+
+  --soft-bg: #FFFDFB;
+  --lavender-soft: #F6EFF6;
+  --lavender-light: #EDE1ED;
+
+  /* Legacy Tokens & Aliases */
+  --pastel-lavender: #C8A2C8;
+  --pastel-peach: #FFE9DC;
+  --pastel-mint: #B0D3CB;
+  --pink: #FF88AD;
+  --pink-btn: #FF88AD;
+  --pink-btn-hover: #e5779a;
+  --white: #FFFFFF;
+  --sky-blue: #A8D1CC;
+  --card-radius: 32px;
+  --navbar-radius: 999px;
+  --navbar-bg: rgba(255, 255, 255, 0.88);
+  --navbar-border: rgba(200, 162, 200, 0.3);
+  --navbar-blur: 40px;
+  --shadow-sm: 0 2px 8px rgba(200, 162, 200, 0.08);
+  --shadow-md: 0 4px 24px rgba(200, 162, 200, 0.12);
+  --shadow-lg: 0 8px 40px rgba(200, 162, 200, 0.16);
+  --shadow-btn: 0 4px 16px rgba(255, 136, 173, 0.35);
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-medium: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}

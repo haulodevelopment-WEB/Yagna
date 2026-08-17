@@ -1,0 +1,1154 @@
+/* ═══════════════════════════════════════════════════
+   Programs.module.css — Section 5 Our Programs
+   EXACT REPLICA OF USER REFERENCE TOP DYNAMIC ISLAND:
+   - Floating Dynamic Island Pill with Camera Lens Dot inside Screen
+   - Top Status Bar (9:24, 4 Signal Bars, WiFi, Battery)
+   - Instagram Reels Header (Reels title + Camera/Menu icons)
+   - Solid Black App Bottom Navigation Bar
+   - Smooth 9:16 Vertical Reel Video Transitions for all 4 Yagna Programs
+   ═══════════════════════════════════════════════════ */
+
+/* ── Section Container ──────────────────────────── */
+.programsSection {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: 100vh;
+  background: #FFFFFF;
+  overflow-x: hidden;
+  overflow-y: visible;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 50px 40px 80px;
+  border: none;
+  margin: -2px 0 0 0;
+}
+
+/* ── Background Decorative Elements ─────────────── */
+.ambientWave {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  height: 280px;
+  background: radial-gradient(ellipse 80% 100% at 80% 100%,
+      rgba(226, 208, 252, 0.25) 0%,
+      transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Section Header ─────────────────────────────── */
+.headerWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 1040px;
+  margin-bottom: 36px;
+  z-index: 2;
+  position: relative;
+}
+
+/* Eyebrow */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #7C3AED;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+/* Headline */
+.headline {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(28px, 3.8vw, 48px);
+  font-weight: 850;
+  color: #3F3A45;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+  margin-bottom: 16px;
+  width: 100%;
+}
+
+.headlineHighlight {
+  color: #7C3AED;
+  display: block;
+}
+
+/* Divider emblem */
+.dividerWrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+  opacity: 0.65;
+}
+
+.dividerLine {
+  width: 40px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, #C8A2C8, transparent);
+}
+
+.dividerIcon {
+  color: #C8A2C8;
+}
+
+/* Subtitle */
+.subtitle {
+  font-family: 'Manrope', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: #817783;
+  line-height: 1.6;
+  max-width: 820px;
+}
+
+/* ── 📱 SINGLE SMARTPHONE REELS SHOWCASE STAGE 📱 ── */
+.singlePhoneStageWrap {
+  display: grid;
+  grid-template-columns: 1fr 310px;
+  gap: 48px;
+  align-items: center;
+  width: 100%;
+  max-width: 1140px;
+  z-index: 2;
+  margin-bottom: 40px;
+}
+
+/* ── LEFT COLUMN: 3D ROTATING 4-SIDED BOTTLE CONTAINER ── */
+.infoSideCol {
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+  width: 100%;
+  max-width: 560px;
+  margin: -28px auto 0 auto;
+  transform: translateX(-48px);
+}
+
+/* Program Tabs Row */
+.tabsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.tabBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 12px;
+  font-weight: 750;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(200, 162, 200, 0.35);
+  color: #817783;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(200, 162, 200, 0.08);
+}
+
+.tabBtn:hover {
+  transform: translateY(-2px);
+  border-color: #C8A2C8;
+  color: #C8A2C8;
+}
+
+.activeTabBtn {
+  transform: translateY(-2px);
+}
+
+.tab_Peach.activeTabBtn {
+  background: #FFE9DC;
+  color: #3F3A45;
+  border-color: #C8A2C8;
+  box-shadow: 0 6px 20px rgba(200, 162, 200, 0.2);
+}
+
+.tab_Lavender.activeTabBtn {
+  background: #F6EFF6;
+  color: #3F3A45;
+  border-color: #C8A2C8;
+  box-shadow: 0 6px 20px rgba(200, 162, 200, 0.25);
+}
+
+.tab_Sage.activeTabBtn {
+  background: #F0F8F6;
+  color: #3F3A45;
+  border-color: #A8D1CC;
+  box-shadow: 0 6px 20px rgba(168, 209, 204, 0.25);
+}
+
+.tab_Sky.activeTabBtn {
+  background: #FFFAF1;
+  color: #3F3A45;
+  border-color: #C8A2C8;
+  box-shadow: 0 6px 20px rgba(200, 162, 200, 0.2);
+}
+
+.tabIcon {
+  display: flex;
+  align-items: center;
+}
+
+/* ── 🍼 FEEDING BOTTLE SHAPE CONTAINER (Ref Image Match) ── */
+
+/* Outer wrapper — centers and sizes the full bottle, adds depth shadow */
+.feedingBottle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  /* Single soft ground shadow only — 4-sided shadows are on bottleBodyWrap */
+  filter: drop-shadow(0 20px 40px rgba(100, 75, 180, 0.16));
+}
+
+/* ── 1. BOTTLE CAP ASSEMBLY (Nipple + Cap PNG Asset) ───── */
+.bottleCapAssembly {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 240px;
+  margin-bottom: -16px;
+}
+
+.bottleCapImg {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.14));
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Heading text directly overlapping the white bottle cap image */
+.collarTextOverlay {
+  position: absolute;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 4px;
+  max-width: 86%;
+  box-sizing: border-box;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+
+.collarIcon {
+  display: flex;
+  align-items: center;
+  color: #6B21A8;
+  flex-shrink: 0;
+  transform: scale(0.78);
+  filter: drop-shadow(0 1px 2px rgba(255, 255, 255, 0.8));
+}
+
+.collarTitle {
+  font-family: 'Plus Jakarta Sans', 'Bricolage Grotesque', sans-serif;
+  font-size: 10.5px;
+  font-weight: 900;
+  color: #1E0A3C;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9), 0 0 1px rgba(30, 10, 60, 0.2);
+}
+
+.bottleBodyWrap {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  /*
+    Frosted glass luminous outer sheen + diffused shadow:
+    Soft white luminous halo highlighting the curved corners,
+    with gentle neutral ground depth.
+  */
+  filter:
+    /* Luminous frosted edge sheen around silhouette corners */
+    drop-shadow(0px 0px 10px rgba(255, 255, 255, 0.85))
+    /* Subtle top shoulder neutral haze */
+    drop-shadow(0px -4px 14px rgba(190, 190, 210, 0.16))
+    /* Left side soft neutral shadow */
+    drop-shadow(-8px 0px 18px rgba(160, 160, 185, 0.15))
+    /* Right side soft neutral shadow */
+    drop-shadow(8px 0px 18px rgba(160, 160, 185, 0.15))
+    /* Bottom soft ground shadow */
+    drop-shadow(0px 14px 28px rgba(140, 140, 170, 0.20));
+}
+
+.bottleBodyStage {
+  width: 100%;
+  height: 560px;
+  perspective: 1200px;
+  perspective-origin: 50% 50%;
+  clip-path: url(#yagnaBottleBodyClip);
+  -webkit-clip-path: url(#yagnaBottleBodyClip);
+  overflow: hidden;
+  /*
+    Frosted glass body — milky white matte finish.
+    Uniform soft white with very subtle warm undertone,
+    mimicking the look of sandblasted/frosted glass.
+  */
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 40%,
+      rgba(255, 255, 255, 0.98) 0%,
+      rgba(250, 250, 252, 0.95) 40%,
+      rgba(242, 242, 248, 0.90) 100%);
+  box-shadow: none;
+}
+
+/* Glass Bottle Outline SVG Overlay — Crisp vector stroke, no inward shadow bleed */
+.bottleOutlineSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* ── 3. BOTTLE BASE (Thick 3D Glass Bottom Base Rim) ───── */
+.bottleBase {
+  position: relative;
+  z-index: 1;
+  width: 82%;
+  height: 14px;
+  margin: -10px auto 0 auto;
+  border-radius: 0 0 16px 16px;
+  background: linear-gradient(180deg,
+      rgba(230, 230, 235, 0.85) 0%,
+      rgba(215, 215, 225, 0.55) 60%,
+      rgba(200, 200, 215, 0.70) 100%);
+  border: 2px solid rgba(200, 200, 215, 0.75);
+  border-top: none;
+  box-shadow:
+    0 6px 16px rgba(160, 160, 180, 0.18),
+    inset 0 3px 8px rgba(255, 255, 255, 0.92),
+    inset 0 -2px 5px rgba(180, 180, 200, 0.25);
+  box-sizing: border-box;
+}
+
+.bottle3DCylinder {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bottleFaceCard {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 0;
+  padding: 135px 16px 20px;
+  border: none;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Frosted glass edge & corner shine effect */
+.bottleHighlightGleam {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /*
+    Frosted glass corner glints & perimeter catch-lights:
+    Accentuates curved shoulder corners and bottom corners
+    with soft specular shine while keeping center clean.
+  */
+  background:
+    /* Top-Left curved shoulder frosted shine */
+    radial-gradient(ellipse 48% 28% at 14% 14%, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.35) 45%, transparent 75%),
+    /* Top-Right curved shoulder frosted shine */
+    radial-gradient(ellipse 48% 28% at 86% 14%, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.30) 45%, transparent 75%),
+    /* Bottom-Left corner frosted shine */
+    radial-gradient(ellipse 40% 22% at 12% 92%, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0.25) 50%, transparent 80%),
+    /* Bottom-Right corner frosted shine */
+    radial-gradient(ellipse 40% 22% at 88% 92%, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0.25) 50%, transparent 80%),
+    /* Left & Right frosted rim edges */
+    linear-gradient(90deg,
+      rgba(255, 255, 255, 0.78) 0%,
+      rgba(255, 255, 255, 0.38) 5%,
+      rgba(255, 255, 255, 0.08) 12%,
+      transparent 26%,
+      transparent 74%,
+      rgba(255, 255, 255, 0.08) 88%,
+      rgba(255, 255, 255, 0.38) 95%,
+      rgba(255, 255, 255, 0.72) 100%),
+    /* Top & bottom frosted edge illumination */
+    linear-gradient(180deg,
+      rgba(255, 255, 255, 0.65) 0%,
+      rgba(255, 255, 255, 0.18) 8%,
+      transparent 20%,
+      transparent 82%,
+      rgba(255, 255, 255, 0.18) 94%,
+      rgba(255, 255, 255, 0.55) 100%);
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Disabled internal refraction pool */
+.bottleBaseRefraction {
+  display: none;
+}
+
+/* Contact ground shadow — soft elliptical lavender glow beneath the base */
+.bottleGroundShadow {
+  width: 80%;
+  height: 20px;
+  margin: 2px auto 0 auto;
+  border-radius: 50%;
+  background: radial-gradient(ellipse 100% 100% at 50% 50%,
+      rgba(140, 110, 220, 0.18) 0%,
+      rgba(170, 140, 240, 0.10) 50%,
+      transparent 100%);
+  filter: blur(8px);
+  pointer-events: none;
+  position: relative;
+  z-index: 0;
+}
+
+/* 4-Sided Cylinder Faces around Y-Axis (160px = half of 320px bottle body width) */
+.face0 {
+  transform: rotateY(0deg) translateZ(160px);
+}
+
+.face1 {
+  transform: rotateY(90deg) translateZ(160px);
+}
+
+.face2 {
+  transform: rotateY(180deg) translateZ(160px);
+}
+
+.face3 {
+  transform: rotateY(270deg) translateZ(160px);
+}
+
+.detail_Peach {
+  background: linear-gradient(165deg, #FFFFFF 0%, #FFF5F0 35%, #FFE3D6 100%);
+  border: 2.5px solid rgba(244, 143, 127, 0.6);
+}
+
+.detail_Lavender {
+  background: linear-gradient(165deg, #FFFFFF 0%, #FAF5FF 35%, #E9D8FF 100%);
+  border: 2.5px solid rgba(192, 132, 252, 0.65);
+}
+
+.detail_Sage {
+  background: linear-gradient(165deg, #FFFFFF 0%, #F4FAF6 35%, #D2F5E2 100%);
+  border: 2.5px solid rgba(120, 200, 150, 0.6);
+}
+
+.detail_Sky {
+  background: linear-gradient(165deg, #FFFFFF 0%, #F2F8FF 35%, #CDE8FF 100%);
+  border: 2.5px solid rgba(140, 190, 245, 0.65);
+}
+
+.cardHeaderRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: -24px;
+  margin-bottom: 8px;
+}
+
+/* Glass Badge */
+.badgeContainer {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 2px solid #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.badgePeach {
+  box-shadow: 0 8px 20px rgba(232, 91, 91, 0.22);
+}
+
+.badgeLavender {
+  box-shadow: 0 8px 20px rgba(139, 91, 158, 0.22);
+}
+
+.badgeSage {
+  box-shadow: 0 8px 20px rgba(59, 138, 76, 0.22);
+}
+
+.badgeSky {
+  box-shadow: 0 8px 20px rgba(43, 107, 168, 0.22);
+}
+
+.badgeIconPeach {
+  color: #E85B5B;
+  display: flex;
+}
+
+.badgeIconLavender {
+  color: #8B5B9E;
+  display: flex;
+}
+
+.badgeIconSage {
+  color: #3B8A4C;
+  display: flex;
+}
+
+.badgeIconSky {
+  color: #2B6BA8;
+  display: flex;
+}
+
+.reelStepCount {
+  font-size: 12px;
+  font-weight: 800;
+  color: #64748B;
+  letter-spacing: 0.1em;
+  background: rgba(226, 208, 252, 0.4);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.activeTitle {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-size: 20.5px;
+  margin-bottom: 0px;
+  line-height: 1.25;
+}
+
+.titlePeach {
+  color: #C85040;
+}
+
+.titleLavender {
+  color: #6B46C1;
+}
+
+.titleSage {
+  color: #2B6B3C;
+}
+
+.titleSky {
+  color: #2B6BA8;
+}
+
+.heartDivider {
+  display: none;
+}
+
+.activeDesc {
+  font-size: 13.5px;
+  color: #475569;
+  line-height: 1.45;
+  font-weight: 500;
+  margin-top: 48px;
+  margin-bottom: 16px;
+  max-width: 92%;
+}
+
+/* Feature List Bullet Points */
+.featureList {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto 18px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: fit-content;
+}
+
+.featureItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+  white-space: nowrap;
+}
+
+.featureCheck {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(226, 208, 252, 0.6);
+  color: #6B46C1;
+  font-size: 10px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Active CTA Button */
+.activeCtaBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 24px;
+  border-radius: 999px;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 13px;
+  align-self: center;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1.5px solid transparent;
+}
+
+.ctaArrow {
+  transition: transform 0.3s ease;
+}
+
+.activeCtaBtn:hover .ctaArrow {
+  transform: translateX(4px);
+}
+
+.ctaPeach {
+  background: #C85040;
+  color: #FFFFFF;
+  box-shadow: 0 8px 24px rgba(200, 80, 64, 0.35);
+}
+
+.ctaLavender {
+  background: #6B46C1;
+  color: #FFFFFF;
+  box-shadow: 0 8px 24px rgba(107, 70, 193, 0.35);
+}
+
+.ctaSage {
+  background: #2B6B3C;
+  color: #FFFFFF;
+  box-shadow: 0 8px 24px rgba(43, 107, 60, 0.35);
+}
+
+.ctaSky {
+  background: #2B6BA8;
+  color: #FFFFFF;
+  box-shadow: 0 8px 24px rgba(43, 107, 168, 0.35);
+}
+
+.activeCtaBtn:hover {
+  transform: translateY(-3px);
+}
+
+/* ── 📱 RIGHT COLUMN: REALISTIC iPHONE HARDWARE MOCKUP (IMAGE 2 EXACT) ── */
+.phoneSideCol {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.iphoneDeviceFrame {
+  position: relative;
+  width: 330px;
+  height: 635px;
+  border-radius: 52px;
+  background: #000000;
+  padding: 5px;
+  border: 4px solid #2A2A2E;
+  box-shadow:
+    0 25px 70px rgba(107, 70, 193, 0.35),
+    0 10px 30px rgba(0, 0, 0, 0.25),
+    inset 0 0 0 2px #121214;
+  user-select: none;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.iphoneDeviceFrame:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 32px 85px rgba(107, 70, 193, 0.45);
+}
+
+/* Side Hardware Buttons */
+.sideBtnMute {
+  position: absolute;
+  top: 75px;
+  left: -8px;
+  width: 4px;
+  height: 16px;
+  background: #2A2A2E;
+  border-radius: 2px 0 0 2px;
+}
+
+.sideBtnVolUp {
+  position: absolute;
+  top: 110px;
+  left: -8px;
+  width: 4px;
+  height: 36px;
+  background: #2A2A2E;
+  border-radius: 2px 0 0 2px;
+}
+
+.sideBtnVolDown {
+  position: absolute;
+  top: 156px;
+  left: -8px;
+  width: 4px;
+  height: 36px;
+  background: #2A2A2E;
+  border-radius: 2px 0 0 2px;
+}
+
+.sideBtnPower {
+  position: absolute;
+  top: 125px;
+  right: -8px;
+  width: 4px;
+  height: 48px;
+  background: #2A2A2E;
+  border-radius: 0 2px 2px 0;
+}
+
+/* Screen Display */
+.iphoneScreen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 40px;
+  overflow: hidden;
+  background: #000000;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 1. DYNAMIC ISLAND TOP HEADER (STATUS BAR + FLOATING PILL) */
+.dynamicIslandHeader {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  right: 0;
+  padding: 0 18px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 60;
+  color: #FFFFFF;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.statusTime {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* Floating Center Dynamic Island Pill */
+.dynamicIslandPill {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 82px;
+  height: 22px;
+  background: #000000;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 7px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.cameraLensDot {
+  width: 9px;
+  height: 9px;
+  background: radial-gradient(circle at 35% 35%, #2563EB 0%, #0F172A 70%, #000000 100%);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.statusIcons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.6));
+}
+
+.batteryIcon {
+  width: 19px;
+  height: 9.5px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 3.5px;
+  padding: 1px;
+  display: flex;
+  align-items: center;
+}
+
+.batteryFill {
+  width: 80%;
+  height: 100%;
+  background: #FFFFFF;
+  border-radius: 1.5px;
+}
+
+/* 2. Instagram Reels Header (Below Dynamic Island) */
+.reelsHeaderBar {
+  position: absolute;
+  top: 42px;
+  left: 0;
+  right: 0;
+  padding: 0 18px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 60;
+  color: #FFFFFF;
+}
+
+.reelsHeaderTitle {
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.reelsHeaderIcons {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+}
+
+/* 3. Screen Video Area (Sits above the Solid Black Bottom Bar) */
+.screenVideoArea {
+  position: relative;
+  flex-grow: 1;
+  width: 100%;
+  overflow: hidden;
+}
+
+.reelsTrack {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+  will-change: transform;
+}
+
+.reelSlide {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.reelVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Reel Action Stack (Right Edge) */
+.reelActionStack {
+  position: absolute;
+  right: 14px;
+  bottom: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  z-index: 40;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
+}
+
+.actionItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.actionItem:hover {
+  transform: scale(1.15);
+}
+
+.actionCount {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #FFFFFF;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.audioCoverThumb {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: 2px solid #FFFFFF;
+  overflow: hidden;
+  margin-top: 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.audioCoverThumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Creator & Caption Meta (Bottom Left inside Video) */
+.reelBottomMeta {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  width: calc(100% - 68px);
+  z-index: 40;
+  color: #FFFFFF;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.creatorRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.creatorAvatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid #FFFFFF;
+  object-fit: cover;
+}
+
+.creatorHandle {
+  font-size: 12px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.followPill {
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+}
+
+.reelCaption {
+  font-family: 'Manrope', sans-serif;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: #FFFFFF;
+  font-weight: 400;
+  margin-bottom: 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.audioTickerRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+}
+
+.audioIcon {
+  font-size: 11px;
+}
+
+.audioName {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 4. SOLID BLACK APP BOTTOM NAVBAR CONTAINER (IMAGE 2 EXACT REPLICA) */
+.appBottomNavbarContainer {
+  width: 100%;
+  background: #000000;
+  padding: 10px 20px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  z-index: 50;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.navbarIconsRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.navItemWrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.redDot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #E11D48;
+  position: absolute;
+  bottom: -6px;
+}
+
+.navProfileAvatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid #FFFFFF;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.navProfileAvatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 5. Bottom Home Indicator White Bar */
+.iphoneHomeIndicator {
+  width: 125px;
+  height: 4.5px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  opacity: 0.9;
+  margin-top: 2px;
+}
+
+/* ── Bottom Call to Action & Trust Ribbon ───── */
+.bottomWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+  z-index: 2;
+}
+
+.viewAllBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 32px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #6B46C1 0%, #408550 100%);
+  color: #FFFFFF;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(107, 70, 193, 0.35);
+  border: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.viewAllBtn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px rgba(107, 70, 193, 0.45);
+}
+
+.btnArrowCircle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.trustRibbon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: #64748B;
+  font-weight: 600;
+}
+
+.trustHeart {
+  color: #D95B6A;
+}
+
+/* ── Responsive ───────────────────────────────── */
+@media (max-width: 900px) {
+  .singlePhoneStageWrap {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .iphoneDeviceFrame {
+    width: 270px;
+    height: 520px;
+  }
+}

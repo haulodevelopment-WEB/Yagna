@@ -1,0 +1,1173 @@
+/* ═══════════════════════════════════════════════════
+   Hero.module.css — Bloom Room Hero Section
+   Pixel-perfect match + premium animation classes
+   ═══════════════════════════════════════════════════ */
+
+/* ── Outer Wrapper ─────────────────────────────── */
+.heroOuter {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  perspective: 1600px;
+}
+
+/* ── Cursor Glow (dual layer) ──────────────────── */
+.cursorGlowOuter {
+  display: none !important;
+}
+
+.cursorGlowInner {
+  display: none !important;
+}
+
+/* ── Card Container ────────────────────────────── */
+.heroCard {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  height: calc(100vh - 40px);
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  background: var(--white);
+  box-shadow: var(--shadow-lg);
+  will-change: transform;
+}
+
+/* ── Sky Background ────────────────────────────── */
+.skyContainer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, #A8E0F8 0%, #87CEEB 50%, #BBE2F8 100%);
+}
+
+.skyLayer {
+  position: absolute;
+  inset: -160px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  will-change: transform;
+}
+
+.skyBack {
+  composes: skyLayer;
+  filter: blur(2px);
+  z-index: 1;
+}
+
+.skyMid {
+  composes: skyLayer;
+  filter: blur(1px);
+  z-index: 2;
+}
+
+.skyFront {
+  composes: skyLayer;
+  z-index: 3;
+}
+
+/* ── Cinematic Light ───────────────────────────── */
+.cinematicLight {
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.6) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 5;
+  will-change: transform, opacity;
+  animation: breatheLight 8s ease-in-out infinite;
+}
+
+@keyframes breatheLight {
+
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  50% {
+    opacity: 0.75;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+}
+
+/* ── Light Rays ────────────────────────────────── */
+.lightRays {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 800px;
+  height: 800px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.18) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 4;
+  will-change: transform;
+  animation: breatheRays 7s ease-in-out infinite;
+}
+
+@keyframes breatheRays {
+
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  50% {
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+}
+
+/* ── Navbar ────────────────────────────────────── */
+.navbar {
+  position: absolute;
+  top: 24px;
+  left: 32px;
+  right: 32px;
+  height: 80px;
+  border-radius: var(--navbar-radius);
+  background: rgba(246, 249, 255, 0.72);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.06), 0 2px 8px rgba(255, 255, 255, 0.6) inset;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  z-index: 100;
+  will-change: transform;
+  overflow: visible;
+}
+
+/* Glass reflection sweep */
+.navbar::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -100%;
+  width: 60%;
+  height: 200%;
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.6) 50%,
+      transparent 100%);
+  transform: skewX(-20deg);
+  pointer-events: none;
+  opacity: 0;
+  animation: glassGlow 8s ease-in-out 2s infinite;
+}
+
+@keyframes glassGlow {
+
+  0%,
+  85%,
+  100% {
+    left: -100%;
+    opacity: 0;
+  }
+
+  90% {
+    opacity: 1;
+  }
+
+  95% {
+    left: 150%;
+    opacity: 0;
+  }
+}
+
+.navLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navRight {
+  display: flex;
+  align-items: center;
+}
+
+.navCenter {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.navLogo {
+  height: 110px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.navCenterLogo {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+
+.navCenterLogoWrap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logoSpacer {
+  width: 54px;
+  height: 1px;
+  flex-shrink: 0;
+}
+
+.navLink {
+  position: relative;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #2D3748;
+  padding: 6px 0;
+  transition: color var(--transition-fast);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.navLink:hover {
+  color: var(--pink-btn);
+}
+
+.navLink.active {
+  color: var(--pink-btn);
+  font-weight: 700;
+}
+
+.activeIndicator {
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--pink-btn);
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(255, 160, 143, 0.4);
+}
+
+.rightPill {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 4px 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03) inset;
+}
+
+.pillIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2D3748;
+  background: transparent;
+  transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+
+.pillIcon:hover {
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--pink-btn);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* ── Hero Content ──────────────────────────────── */
+.heroContent {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 10;
+}
+
+/* ── Title ─────────────────────────────────────── */
+.titleContainer {
+  position: relative;
+  margin-top: 175px;
+  z-index: 15;
+  will-change: transform;
+  text-align: center;
+}
+
+.title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: clamp(24px, 3.8vw, 56px);
+  color: white;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+  line-height: 1.1;
+  perspective: 1000px;
+}
+
+.titleLetter {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.letterMother {
+  color: #C084FC;
+  text-shadow: 0 4px 20px rgba(192, 132, 252, 0.45), 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.letterHood {
+  color: #C084FC;
+  font-weight: 800;
+  text-shadow: 0 4px 20px rgba(192, 132, 252, 0.45), 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.titleSpace {
+  display: inline-block;
+  width: 0.35em;
+}
+
+/* Metallic shimmer on title */
+.titleShimmer {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.4) 50%,
+      transparent 100%);
+  pointer-events: none;
+  animation: titleShimmerAnim 4s ease-in-out 3s 1;
+}
+
+@keyframes titleShimmerAnim {
+  0% {
+    left: -60%;
+  }
+
+  100% {
+    left: 160%;
+  }
+}
+
+/* ── Bouquet ───────────────────────────────────── */
+.bouquetContainer {
+  position: absolute;
+  bottom: -50px;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 62%;
+  z-index: 20;
+  will-change: transform;
+}
+
+.bouquetImage {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 60px rgba(0, 0, 0, 0.1));
+}
+
+
+/* ── Decorative Flowers ────────────────────────── */
+.decoFlower {
+  position: absolute;
+  left: 16%;
+  bottom: 33%;
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  z-index: 25;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.1));
+  animation: floatFlower1 4.5s ease-in-out infinite;
+}
+
+.decoFlower2 {
+  position: absolute;
+  top: 110px;
+  right: 15%;
+  width: 115px;
+  height: 115px;
+  object-fit: contain;
+  z-index: 25;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.1));
+  animation: floatFlower2 5.2s ease-in-out 0.8s infinite;
+}
+
+@keyframes floatFlower1 {
+
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+
+  50% {
+    transform: translateY(-16px) rotate(8deg) scale(1.04);
+  }
+}
+
+@keyframes floatFlower2 {
+
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+
+  50% {
+    transform: translateY(-18px) rotate(-10deg) scale(1.05);
+  }
+}
+
+/* ── Bottom Content ────────────────────────────── */
+.bottomContent {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 40px 48px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  z-index: 30;
+}
+
+/* Glassmorphism Card Container (Matching Reference Image 1) */
+.glassCard {
+  position: relative;
+  background: rgba(255, 255, 255, 0.42);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 28px;
+  padding: 32px 28px 24px 28px;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.05), inset 0 0 24px rgba(255, 255, 255, 0.6);
+  max-width: 360px;
+}
+
+/* Floating Circular Lotus Badge (Top Left) */
+.cardLotusBadge {
+  position: absolute;
+  top: -24px;
+  left: 24px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 6px 20px rgba(123, 79, 157, 0.25), 0 0 24px rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2.5px solid #FFFFFF;
+}
+
+/* Sparkle Star Accent (Top Right) */
+.cardSparkle {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  color: #FFFFFF;
+  font-size: 20px;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
+  pointer-events: none;
+}
+
+.description {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #3F3244;
+  margin: 0;
+}
+
+.purpleHighlight {
+  color: #7B4F9D;
+  font-weight: 600;
+}
+
+.ctaGroup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ── Buttons ───────────────────────────────────── */
+.btnPrimary,
+.btnSecondary {
+  position: relative;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  padding: 14px 28px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  overflow: hidden;
+  will-change: transform;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.btnPrimary {
+  background: linear-gradient(0deg, rgb(143, 112, 193) 0%, rgb(95, 62, 123) 100%);
+  color: white;
+  border: none;
+  box-shadow: 0 4px 20px rgba(96, 9, 240, 0.35);
+}
+
+.btnPrimary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.25) 50%,
+      transparent 100%);
+  transition: left 0.5s ease;
+}
+
+.btnPrimary:hover::before {
+  left: 100%;
+}
+
+.btnPrimary:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 4px 4px 6px 0 rgba(255, 255, 255, .5),
+    -4px -4px 6px 0 rgba(116, 125, 136, .5),
+    inset -4px -4px 6px 0 rgba(255, 255, 255, .2),
+    inset 4px 4px 6px 0 rgba(0, 0, 0, .4);
+}
+
+.btnSecondary {
+  background: white;
+  color: #333;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.btnSecondary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(255, 160, 143, 0.12) 50%,
+      transparent 100%);
+  transition: left 0.5s ease;
+}
+
+.btnSecondary:hover::before {
+  left: 100%;
+}
+
+.btnSecondary:hover {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* Ripple effect */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  transform: scale(0);
+  animation: rippleAnim 0.6s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes rippleAnim {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* ── Floating Particles ────────────────────────── */
+.particlesContainer {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 160, 143, 0.15);
+  filter: blur(2px);
+  will-change: transform;
+}
+
+/* Generate particle animations with varying speeds and paths */
+.particle:nth-child(1) {
+  left: 5%;
+  top: 20%;
+  animation: particleDrift1 12s ease-in-out infinite;
+}
+
+.particle:nth-child(2) {
+  left: 15%;
+  top: 60%;
+  animation: particleDrift2 15s ease-in-out 1s infinite;
+  width: 6px;
+  height: 6px;
+}
+
+.particle:nth-child(3) {
+  left: 25%;
+  top: 40%;
+  animation: particleDrift3 18s ease-in-out 2s infinite;
+  width: 10px;
+  height: 10px;
+}
+
+.particle:nth-child(4) {
+  left: 35%;
+  top: 75%;
+  animation: particleDrift1 14s ease-in-out 3s infinite;
+  width: 5px;
+  height: 5px;
+}
+
+.particle:nth-child(5) {
+  left: 45%;
+  top: 30%;
+  animation: particleDrift2 16s ease-in-out 0.5s infinite;
+}
+
+.particle:nth-child(6) {
+  left: 55%;
+  top: 65%;
+  animation: particleDrift3 13s ease-in-out 4s infinite;
+  width: 7px;
+  height: 7px;
+}
+
+.particle:nth-child(7) {
+  left: 65%;
+  top: 25%;
+  animation: particleDrift1 17s ease-in-out 1.5s infinite;
+  width: 9px;
+  height: 9px;
+}
+
+.particle:nth-child(8) {
+  left: 75%;
+  top: 50%;
+  animation: particleDrift2 11s ease-in-out 2.5s infinite;
+  width: 6px;
+  height: 6px;
+}
+
+.particle:nth-child(9) {
+  left: 85%;
+  top: 35%;
+  animation: particleDrift3 19s ease-in-out 3.5s infinite;
+}
+
+.particle:nth-child(10) {
+  left: 90%;
+  top: 70%;
+  animation: particleDrift1 13s ease-in-out 0.8s infinite;
+  width: 7px;
+  height: 7px;
+}
+
+.particle:nth-child(11) {
+  left: 10%;
+  top: 80%;
+  animation: particleDrift2 14s ease-in-out 2.2s infinite;
+  width: 5px;
+  height: 5px;
+}
+
+.particle:nth-child(12) {
+  left: 50%;
+  top: 15%;
+  animation: particleDrift3 16s ease-in-out 1.8s infinite;
+  width: 8px;
+  height: 8px;
+}
+
+@keyframes particleDrift1 {
+
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 0.15;
+  }
+
+  25% {
+    transform: translate(30px, -40px) rotate(90deg);
+    opacity: 0.2;
+  }
+
+  50% {
+    transform: translate(-20px, -80px) rotate(180deg);
+    opacity: 0.1;
+  }
+
+  75% {
+    transform: translate(15px, -40px) rotate(270deg);
+    opacity: 0.18;
+  }
+}
+
+@keyframes particleDrift2 {
+
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 0.12;
+  }
+
+  33% {
+    transform: translate(-35px, -50px) rotate(120deg);
+    opacity: 0.2;
+  }
+
+  66% {
+    transform: translate(25px, -90px) rotate(240deg);
+    opacity: 0.08;
+  }
+}
+
+@keyframes particleDrift3 {
+
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 0.18;
+  }
+
+  20% {
+    transform: translate(20px, -30px) rotate(72deg);
+    opacity: 0.1;
+  }
+
+  40% {
+    transform: translate(-30px, -60px) rotate(144deg);
+    opacity: 0.22;
+  }
+
+  60% {
+    transform: translate(10px, -90px) rotate(216deg);
+    opacity: 0.12;
+  }
+
+  80% {
+    transform: translate(-15px, -50px) rotate(288deg);
+    opacity: 0.16;
+  }
+}
+
+/* ── Cloud Drift Animations ────────────────────── */
+@keyframes cloudDriftBack {
+  0% {
+    transform: translateX(-20px);
+  }
+
+  100% {
+    transform: translateX(20px);
+  }
+}
+
+@keyframes cloudDriftMid {
+  0% {
+    transform: translateX(-35px);
+  }
+
+  100% {
+    transform: translateX(35px);
+  }
+}
+
+@keyframes cloudDriftFront {
+  0% {
+    transform: translateX(-50px);
+  }
+
+  100% {
+    transform: translateX(50px);
+  }
+}
+
+.skyBackDrift {
+  animation: cloudDriftBack 120s linear infinite alternate;
+}
+
+.skyMidDrift {
+  animation: cloudDriftMid 90s linear infinite alternate;
+}
+
+.skyFrontDrift {
+  animation: cloudDriftFront 60s linear infinite alternate;
+}
+
+/* ── Bouquet Perpetual Float ───────────────────── */
+.bouquetFloat {
+  animation: bouquetFloat 5s ease-in-out infinite, bouquetRotate 8s ease-in-out infinite;
+}
+
+@keyframes bouquetFloat {
+
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  50% {
+    transform: translateX(-50%) translateY(-10px);
+  }
+}
+
+@keyframes bouquetRotate {
+
+  0%,
+  100% {
+    /* rotation handled via GSAP for better control */
+  }
+}
+
+/* ── Hamburger Menu (hidden on desktop) ─────────── */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+}
+
+.hamburgerLine {
+  display: block;
+  width: 24px;
+  height: 2.5px;
+  border-radius: 4px;
+  background: #2D3748;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* ── Button Arrow Icon (hidden on desktop by default) ─ */
+.btnArrow {
+  display: none;
+}
+
+/* ════════════════════════════════════════════════════
+   MOBILE RESPONSIVE — max-width: 768px
+   Matches provided reference image exactly
+   ════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+
+  /* ── Outer Wrapper ──────────────────────────── */
+  .heroOuter {
+    padding: 0;
+    min-height: 100svh;
+    align-items: stretch;
+  }
+
+  /* ── Card Container ─────────────────────────── */
+  .heroCard {
+    max-width: 100%;
+    height: 100svh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* ── Cursor Glow — disable on mobile ────────── */
+  .cursorGlowOuter,
+  .cursorGlowInner {
+    display: none !important;
+  }
+
+  /* ── Navbar ──────────────────────────────────── */
+  .navbar {
+    top: 12px;
+    left: 16px;
+    right: 16px;
+    height: 60px;
+    padding: 0 16px;
+    border-radius: 20px;
+  }
+
+  /* Hide desktop nav links and cart/profile pill */
+  .navCenter {
+    display: none;
+  }
+
+  .rightPill {
+    display: none;
+  }
+
+  /* Show hamburger on mobile */
+  .hamburger {
+    display: flex;
+  }
+
+  /* Left: yagna text logo */
+  .navLogo {
+    height: 70px;
+  }
+
+  /* Right: show flower center logo in middle of navbar */
+  .navLeft {
+    flex: 0 0 auto;
+  }
+
+  .navRight {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+
+  /* Reposition center logo absolutely centered in navbar on mobile */
+  .navbar::after {
+    content: '';
+    display: block;
+  }
+
+  /* ── Hero Content ───────────────────────────── */
+  .heroContent {
+    padding-top: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    height: auto;
+  }
+
+  /* ── Title ──────────────────────────────────── */
+  .titleContainer {
+    margin-top: 24px;
+    padding: 0 20px;
+    width: 100%;
+  }
+
+  .title {
+    font-size: clamp(32px, 10vw, 48px);
+    line-height: 1.15;
+    text-align: center;
+    word-spacing: 100vw;
+  }
+
+  .titleSpace {
+    width: 100%;
+    display: block;
+    height: 0;
+  }
+
+  .titleShimmer {
+    display: none;
+  }
+
+  /* ── Bouquet Image ──────────────────────────── */
+  .bouquetContainer {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    transform: none;
+    height: auto;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: -10px;
+    z-index: 20;
+  }
+
+  .bouquetImage {
+    width: 90%;
+    max-width: 380px;
+    height: auto;
+    filter: drop-shadow(0 16px 48px rgba(0, 0, 0, 0.12));
+  }
+
+  /* ── Decorative Flowers ─────────────────────── */
+  .decoFlower {
+    width: 55px;
+    height: 55px;
+    left: 5%;
+    bottom: auto;
+    top: 48%;
+  }
+
+  .decoFlower2 {
+    width: 50px;
+    height: 50px;
+    right: 6%;
+    top: 20%;
+  }
+
+  /* ── Bottom Content ─────────────────────────── */
+  .bottomContent {
+    position: relative;
+    padding: 20px 28px 32px;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .description {
+    max-width: 100%;
+    text-align: center;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: #C94A38;
+  }
+
+  /* ── CTA Buttons ────────────────────────────── */
+  .ctaGroup {
+    flex-direction: column;
+    width: 100%;
+    gap: 12px;
+  }
+
+  .btnPrimary,
+  .btnSecondary {
+    width: 100%;
+    padding: 16px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-radius: 999px;
+  }
+
+  .btnPrimary {
+    background: var(--pink-btn);
+    color: white;
+    box-shadow: 0 6px 24px rgba(255, 160, 143, 0.35);
+  }
+
+  .btnSecondary {
+    background: white;
+    color: #333;
+    border: 1.5px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  }
+
+  /* Show arrow icons on mobile */
+  .btnArrow {
+    display: block;
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+
+  .btnPrimary .btnArrow {
+    stroke: white;
+  }
+
+  .btnSecondary .btnArrow {
+    stroke: #333;
+  }
+
+  /* ── Cinematic Light — smaller on mobile ────── */
+  .cinematicLight {
+    width: 300px;
+    height: 300px;
+    top: 30%;
+  }
+
+  .lightRays {
+    width: 400px;
+    height: 400px;
+    top: 15%;
+  }
+
+  /* ── Particles — fewer and smaller ──────────── */
+  .particle:nth-child(n + 7) {
+    display: none;
+  }
+
+  .particle {
+    width: 5px;
+    height: 5px;
+  }
+}
+
+/* ── Small Phone (max-width: 390px) ─────────────── */
+@media (max-width: 390px) {
+  .title {
+    font-size: 30px;
+  }
+
+  .bouquetImage {
+    width: 95%;
+    max-width: 320px;
+  }
+
+  .bottomContent {
+    padding: 16px 20px 28px;
+  }
+
+  .description {
+    font-size: 12.5px;
+  }
+
+  .btnPrimary,
+  .btnSecondary {
+    padding: 14px 20px;
+    font-size: 14px;
+  }
+
+  .navLogo {
+    height: 55px;
+  }
+
+  .navbar {
+    height: 52px;
+    top: 8px;
+    left: 10px;
+    right: 10px;
+    padding: 0 12px;
+    border-radius: 16px;
+  }
+}

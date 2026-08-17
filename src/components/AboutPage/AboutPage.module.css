@@ -1,0 +1,621 @@
+/* ═══════════════════════════════════════════════════
+   AboutPage.module.css — Styling for YAGNA Subpage
+   Curated coral palette (#FFA08F, #FF8573, #E55B49),
+   glassmorphism, modern typography, and luxury layout.
+   ═══════════════════════════════════════════════════ */
+
+.aboutContainer {
+  width: 100%;
+  min-height: 100vh;
+  background: #FFFFFF;
+  color: #1A202C;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  overflow-x: hidden;
+  padding-top: 90px;
+}
+
+/* ── Top Floating Glass Navigation ──────────────── */
+.topNav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 160, 143, 0.2);
+}
+
+.navInner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brandBox {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.navLogoImg {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+
+.brandTitle {
+  font-family: 'Bricolage Grotesque', serif, sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: #E55B49;
+  letter-spacing: 0.08em;
+}
+
+.navSubTag {
+  font-size: 11px;
+  font-weight: 700;
+  color: #FFA08F;
+  letter-spacing: 0.12em;
+}
+
+.backBtn {
+  background: linear-gradient(135deg, #FF8573 0%, #FF5A43 100%);
+  color: white;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(255, 90, 67, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.backBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 90, 67, 0.45);
+}
+
+/* ── Hero Section (Brand Story) ─────────────────── */
+.storyHero {
+  position: relative;
+  max-width: 1100px;
+  margin: 40px auto 80px;
+  padding: 0 24px;
+  text-align: center;
+}
+
+.ambientGlow1 {
+  position: absolute;
+  top: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(255, 160, 143, 0.25) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.heroBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 160, 143, 0.15);
+  border: 1px solid rgba(255, 160, 143, 0.4);
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #C94A38;
+  letter-spacing: 0.08em;
+  margin-bottom: 24px;
+}
+
+.heroTitle {
+  font-size: 44px;
+  font-weight: 800;
+  color: #1A202C;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.highlightText {
+  color: #E55B49;
+  background: linear-gradient(135deg, #E55B49 0%, #FF8573 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.heroSubhead {
+  font-size: 18px;
+  font-weight: 600;
+  color: #4A5568;
+  max-width: 720px;
+  margin: 0 auto 36px;
+}
+
+.heroStoryBox {
+  background: #FFFFFF;
+  border: 1.5px solid rgba(255, 160, 143, 0.25);
+  border-radius: 32px;
+  padding: 40px;
+  text-align: left;
+  box-shadow: 0 20px 48px rgba(255, 160, 143, 0.12);
+}
+
+.storyPara {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #2D3748;
+  margin-bottom: 20px;
+}
+
+.storyHighlight {
+  font-size: 18px;
+  font-weight: 700;
+  color: #E55B49;
+  line-height: 1.6;
+  border-left: 4px solid #FFA08F;
+  padding-left: 20px;
+  margin-top: 28px;
+  font-style: italic;
+}
+
+/* ── Section Header Reusable ────────────────────── */
+.sectionHeader {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 48px;
+}
+
+.sectionTag {
+  font-size: 12px;
+  font-weight: 800;
+  color: #E55B49;
+  letter-spacing: 0.12em;
+}
+
+.sectionTitle {
+  font-size: 34px;
+  font-weight: 800;
+  color: #1A202C;
+  margin: 10px 0;
+}
+
+.sectionSub {
+  font-size: 15px;
+  color: #718096;
+  line-height: 1.5;
+}
+
+/* ── Why Yagna Exists Grid ──────────────────────── */
+.whyExistsSection {
+  max-width: 1100px;
+  margin: 0 auto 90px;
+  padding: 0 24px;
+}
+
+.gapGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.gapCard {
+  background: #FFFFFF;
+  border-radius: 24px;
+  padding: 28px 24px;
+  border: 1.5px solid rgba(255, 160, 143, 0.2);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.gapCard:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 160, 143, 0.5);
+}
+
+.gapIcon {
+  font-size: 32px;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.gapTitle {
+  font-size: 20px;
+  font-weight: 800;
+  color: #1A202C;
+  margin-bottom: 8px;
+}
+
+.gapDesc {
+  font-size: 14px;
+  color: #4A5568;
+  line-height: 1.55;
+}
+
+.bridgeRibbon {
+  background: linear-gradient(135deg, #FFEBE8 0%, #FFD6CE 100%);
+  border: 1.5px solid rgba(255, 160, 143, 0.5);
+  border-radius: 24px;
+  padding: 24px 32px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.bridgeSparkle {
+  font-size: 24px;
+}
+
+.bridgeText {
+  font-size: 16px;
+  color: #2D3748;
+  line-height: 1.5;
+}
+
+/* ── Vision & Mission Dual Cards ────────────────── */
+.visionMissionSection {
+  max-width: 1100px;
+  margin: 0 auto 90px;
+  padding: 0 24px;
+}
+
+.dualCardGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+.vmCard {
+  background: #FFFFFF;
+  border-radius: 28px;
+  padding: 36px 32px;
+  border: 1.5px solid rgba(255, 160, 143, 0.3);
+  box-shadow: 0 16px 40px rgba(255, 160, 143, 0.12);
+}
+
+.vmIconBox {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: rgba(255, 160, 143, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.vmTag {
+  font-size: 11px;
+  font-weight: 800;
+  color: #E55B49;
+  letter-spacing: 0.12em;
+}
+
+.vmTitle {
+  font-size: 22px;
+  font-weight: 800;
+  color: #1A202C;
+  margin: 8px 0 14px;
+  line-height: 1.3;
+}
+
+.vmDesc {
+  font-size: 14.5px;
+  color: #4A5568;
+  line-height: 1.65;
+}
+
+/* ── Philosophy Section ─────────────────────────── */
+.philosophySection {
+  max-width: 1100px;
+  margin: 0 auto 90px;
+  padding: 0 24px;
+}
+
+.philosophyGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.philoCard {
+  background: #FFFFFF;
+  border-radius: 24px;
+  padding: 32px 24px;
+  border: 1.5px solid rgba(255, 160, 143, 0.2);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+}
+
+.philoNum {
+  font-size: 28px;
+  font-weight: 800;
+  color: #FFA08F;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.philoTitle {
+  font-size: 19px;
+  font-weight: 800;
+  color: #1A202C;
+  margin-bottom: 10px;
+}
+
+.philoDesc {
+  font-size: 14px;
+  color: #4A5568;
+  line-height: 1.55;
+}
+
+/* ── Core Values ────────────────────────────────── */
+.valuesSection {
+  max-width: 1100px;
+  margin: 0 auto 90px;
+  padding: 0 24px;
+}
+
+.valuesGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+.valItem {
+  background: #FFFFFF;
+  border-radius: 20px;
+  padding: 24px 16px;
+  text-align: center;
+  border: 1.5px solid rgba(255, 160, 143, 0.25);
+  box-shadow: 0 8px 24px rgba(255, 160, 143, 0.08);
+}
+
+.valIcon {
+  font-size: 28px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.valItem h4 {
+  font-size: 14px;
+  font-weight: 800;
+  color: #1A202C;
+  margin-bottom: 6px;
+}
+
+.valItem p {
+  font-size: 12px;
+  color: #718096;
+  line-height: 1.45;
+}
+
+/* ── Founder Profile ────────────────────────────── */
+.founderSection {
+  max-width: 1100px;
+  margin: 0 auto 90px;
+  padding: 0 24px;
+}
+
+.founderCard {
+  background: #FFFFFF;
+  border-radius: 32px;
+  padding: 40px;
+  border: 1.5px solid rgba(255, 160, 143, 0.3);
+  box-shadow: 0 24px 64px rgba(255, 160, 143, 0.16);
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.founderImageContainer {
+  position: relative;
+  width: 260px;
+  height: 300px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #FFC5BC 0%, #FF8573 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.founderImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.founderBadge {
+  position: absolute;
+  bottom: 12px;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  color: white;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.founderDetails {
+  flex: 1;
+}
+
+.founderTag {
+  font-size: 11px;
+  font-weight: 800;
+  color: #E55B49;
+  letter-spacing: 0.12em;
+}
+
+.founderName {
+  font-size: 32px;
+  font-weight: 800;
+  color: #1A202C;
+  margin: 6px 0 4px;
+}
+
+.founderTitleLine {
+  font-size: 14px;
+  font-weight: 700;
+  color: #FFA08F;
+  margin-bottom: 16px;
+}
+
+.founderBio {
+  font-size: 14.5px;
+  color: #4A5568;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.founderQuote {
+  font-size: 15px;
+  font-weight: 700;
+  color: #E55B49;
+  line-height: 1.5;
+  border-left: 3px solid #FFA08F;
+  padding-left: 16px;
+  font-style: italic;
+}
+
+/* ── Differentiators Grid ───────────────────────── */
+.diffSection {
+  max-width: 1100px;
+  margin: 0 auto 90px;
+  padding: 0 24px;
+}
+
+.diffGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.diffCard {
+  background: #FFFFFF;
+  border-radius: 20px;
+  padding: 24px;
+  border: 1.5px solid rgba(255, 160, 143, 0.25);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+}
+
+.diffNum {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 160, 143, 0.2);
+  color: #E55B49;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.diffCard h4 {
+  font-size: 16px;
+  font-weight: 800;
+  color: #1A202C;
+  margin-bottom: 6px;
+}
+
+.diffCard p {
+  font-size: 13px;
+  color: #718096;
+  line-height: 1.5;
+}
+
+/* ── Bottom Banner ──────────────────────────────── */
+.bottomBanner {
+  background: linear-gradient(135deg, #FFA08F 0%, #E55B49 100%);
+  color: white;
+  text-align: center;
+  padding: 60px 24px;
+}
+
+.bannerHeadline {
+  font-size: 36px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.bannerSub {
+  font-size: 17px;
+  opacity: 0.92;
+  margin-bottom: 32px;
+}
+
+.bannerActions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.primaryCta {
+  background: #FFFFFF;
+  color: #E55B49;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease;
+}
+
+.primaryCta:hover {
+  transform: translateY(-2px);
+}
+
+.secondaryCta {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  padding: 14px 28px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.secondaryCta:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* ── Responsive ─────────────────────────────────── */
+@media (max-width: 900px) {
+  .gapGrid, .philosophyGrid, .diffGrid {
+    grid-template-columns: 1fr;
+  }
+  .dualCardGrid {
+    grid-template-columns: 1fr;
+  }
+  .valuesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .founderCard {
+    flex-direction: column;
+    text-align: center;
+  }
+  .heroTitle {
+    font-size: 32px;
+  }
+}

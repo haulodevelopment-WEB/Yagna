@@ -1,0 +1,530 @@
+/* ═══════════════════════════════════════════════════
+   Footer.module.css — YAGNA Official Footer Styling
+   Warm signature peach background, newsletter subscription card,
+   4-column grid layout, social icon badges, and legal bar.
+   ═══════════════════════════════════════════════════ */
+
+/* ── Footer Container (Seamless Blend Theme) ──────────── */
+.footerContainer {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFF4EE 15%, #fce2d0 35%, #e2d0fc 70%, #d0fce2 100%);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 40px 40px;
+  overflow: hidden;
+}
+
+/* ── Top Ambient Wave Divider ───────────────────── */
+.topWave {
+  display: none;
+}
+
+/* ── 1. Newsletter Subscription Card ────────────── */
+.newsletterCard {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 20px 50px rgba(226, 208, 252, 0.3),
+    0 4px 16px rgba(0, 0, 0, 0.03);
+  border-radius: 28px;
+  padding: 48px 40px;
+  margin-bottom: 70px;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.newsletterContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* Eyebrow */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #6B46C1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+/* Title */
+.newsletterTitle {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  font-size: clamp(32px, 4vw, 44px);
+  color: #1E293B;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.titleHeart {
+  color: #6B46C1;
+  font-style: normal;
+}
+
+/* Description */
+.newsletterDesc {
+  font-size: 15.5px;
+  color: #5A6A80;
+  line-height: 1.6;
+  font-weight: 500;
+  margin-bottom: 28px;
+}
+
+/* Subscription Form */
+.subscribeForm {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 520px;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(226, 208, 252, 0.6);
+  border-radius: 999px;
+  padding: 6px 6px 6px 20px;
+  box-shadow: 0 8px 24px rgba(226, 208, 252, 0.2);
+  transition: all 0.3s ease;
+}
+
+.subscribeForm:focus-within {
+  border-color: #6B46C1;
+  box-shadow: 0 10px 32px rgba(226, 208, 252, 0.4);
+}
+
+.subscribeInput {
+  flex-grow: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 15px;
+  color: #1E293B;
+}
+
+.subscribeInput::placeholder {
+  color: #94A3B8;
+}
+
+.subscribeBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  background: linear-gradient(135deg, #6B46C1 0%, #408550 100%);
+  border: none;
+  border-radius: 999px;
+  color: #FFFFFF;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(232, 91, 107, 0.35);
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.subscribeBtn:hover {
+  transform: scale(1.04);
+  box-shadow: 0 10px 28px rgba(232, 91, 107, 0.5);
+}
+
+.btnArrow {
+  font-size: 16px;
+  transition: transform 0.3s ease;
+}
+
+.subscribeBtn:hover .btnArrow {
+  transform: translateX(4px);
+}
+
+.subscribeSuccess {
+  padding: 14px 28px;
+  background: #FFF0F3;
+  color: #E85B6B;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  border: 1px solid rgba(240, 106, 120, 0.2);
+}
+
+/* Floating Flowers in Newsletter */
+.decoFlower {
+  position: absolute;
+  font-size: 26px;
+  opacity: 0.7;
+  pointer-events: none;
+  animation: floatFlower 4s ease-in-out infinite;
+}
+
+.flowerLeft {
+  top: 24px;
+  left: 28px;
+}
+
+.flowerRight {
+  bottom: 24px;
+  right: 28px;
+  animation-delay: 2s;
+}
+
+@keyframes floatFlower {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-8px) rotate(10deg);
+  }
+}
+
+/* ── 2. Main 4-Column Footer Grid ───────────────── */
+.footerGrid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  gap: 36px;
+  width: 100%;
+  max-width: 1240px;
+  margin-bottom: 50px;
+  z-index: 2;
+}
+
+/* Column 1: Brand Info & Mission */
+.colBrand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.brandLogoWrap {
+  margin-bottom: -16px;
+}
+
+.brandLogoImg {
+  height: 150px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.05));
+}
+
+.brandTagline {
+  font-family: 'Manrope', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #D94A5A;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.brandDesc {
+  font-family: 'Manrope', sans-serif;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #4A3530;
+  font-weight: 400;
+  margin-bottom: 24px;
+  max-width: 320px;
+}
+
+/* Social Icon Badges */
+.socialRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.socialIcon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(240, 106, 120, 0.2);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #E85B6B;
+  transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+  text-decoration: none;
+}
+
+.socialIcon:hover {
+  background: #E85B6B;
+  color: #FFFFFF;
+  transform: translateY(-3px) scale(1.08);
+  box-shadow: 0 8px 20px rgba(232, 91, 107, 0.35);
+  border-color: #E85B6B;
+}
+
+/* Columns 2 & 3: Nav & Program Links */
+.colNav {
+  display: flex;
+  flex-direction: column;
+  padding-top: 96px;
+}
+
+.colHeader {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-size: 17px;
+  color: #2D1810;
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.colHeader::after {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: #E85B6B;
+  border-radius: 999px;
+  margin-top: 5px;
+}
+
+.linkList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 13.5px;
+}
+
+.linkList a {
+  font-size: 14px;
+  font-weight: 550;
+  color: #4A3530;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  display: inline-block;
+}
+
+.linkList a:hover {
+  color: #E85B6B;
+  transform: translateX(4px);
+}
+
+/* Column 4: Contact & Hours */
+.colContact {
+  display: flex;
+  flex-direction: column;
+  padding-top: 96px;
+}
+
+.contactList {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contactItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 550;
+  color: #4A3530;
+}
+
+.contactItem a {
+  color: #4A3530;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.contactItem a:hover {
+  color: #E85B6B;
+}
+
+.contactIconBadge {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  color: #E85B6B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.hoursBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(232, 91, 107, 0.25);
+  font-size: 12px;
+  font-weight: 600;
+  color: #D94A5A;
+  margin-top: 18px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.pulseDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10B981;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  animation: pulse 2s infinite;
+  flex-shrink: 0;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  }
+
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+  }
+
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+/* ── 3. Bottom Bar (Copyright & Legal) ───────────── */
+.bottomBar {
+  width: 100%;
+  max-width: 1240px;
+  border-top: 1.5px solid rgba(232, 91, 107, 0.25);
+  padding-top: 28px;
+  z-index: 2;
+}
+
+.bottomContent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.copyrightText {
+  font-size: 13.5px;
+  color: #5C443D;
+  font-weight: 600;
+}
+
+.craftText {
+  font-size: 13.5px;
+  color: #3D2B26;
+  font-weight: 700;
+}
+
+.heartCraft {
+  color: #E85B6B;
+  font-size: 14px;
+}
+
+.legalLinks {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.legalLinks a {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #5C443D;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.legalLinks a:hover {
+  color: #E85B6B;
+}
+
+.legalDot {
+  color: rgba(92, 68, 61, 0.4);
+  font-size: 12px;
+}
+
+/* ── Responsive ─────────────────────────────────── */
+@media (max-width: 1024px) {
+  .footerGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+  }
+}
+
+@media (max-width: 640px) {
+  .footerContainer {
+    padding: 0 20px 30px;
+  }
+
+  .newsletterCard {
+    padding: 36px 20px;
+    border-radius: 22px;
+    margin-bottom: 48px;
+  }
+
+  .subscribeForm {
+    flex-direction: column;
+    padding: 10px;
+    border-radius: 20px;
+    gap: 10px;
+  }
+
+  .subscribeInput {
+    width: 100%;
+    text-align: center;
+    padding: 6px;
+  }
+
+  .subscribeBtn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .footerGrid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .colBrand {
+    align-items: center;
+    text-align: center;
+  }
+
+  .brandDesc {
+    max-width: 100%;
+  }
+
+  .bottomContent {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+}

@@ -1,0 +1,561 @@
+/* ═══════════════════════════════════════════════════
+   Journey.module.css — Hanging Memory Cards
+   Premium baby album aesthetic with rope, clips, depth
+   ═══════════════════════════════════════════════════ */
+
+/* ── Section Container ────────────────────────── */
+.journeySection {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 24px 40px;
+  background: #FFFFFF;
+  perspective: 1800px;
+}
+
+/* ── Golden Sunlight (top-left) ───────────────── */
+.sunlightOverlay {
+  display: none;
+}
+
+/* Soft vignette */
+.vignette {
+  display: none;
+}
+
+/* ── Floating Petals ──────────────────────────── */
+.petalsLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.petal {
+  position: absolute;
+  background: radial-gradient(circle at 30% 30%, #FFA08F 0%, #FFD0C7 60%, rgba(255, 255, 255, 0.8) 100%);
+  border-radius: 80% 0 80% 0;
+  box-shadow: 0 2px 8px rgba(255, 160, 143, 0.15);
+  pointer-events: none;
+  opacity: 0;
+  animation: petalFall linear infinite;
+}
+
+@keyframes petalFall {
+  0% { opacity: 0; transform: translateY(-40px) rotate(0deg); }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.5; }
+  100% { opacity: 0; transform: translateY(calc(100vh + 40px)) rotate(360deg); }
+}
+
+/* ── Dust Particles ───────────────────────────── */
+.particlesLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.particleDot {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 200, 170, 0.5);
+  box-shadow: 0 0 6px rgba(255, 200, 170, 0.6);
+  pointer-events: none;
+  animation: dustFloat 8s ease-in-out infinite alternate;
+}
+
+@keyframes dustFloat {
+  0% { opacity: 0.15; transform: translate(0, 0) scale(0.8); }
+  50% { opacity: 0.5; }
+  100% { opacity: 0.15; transform: translate(15px, -20px) scale(1.2); }
+}
+
+/* ── Section Header ───────────────────────────── */
+.headerContainer {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  max-width: 700px;
+  margin-bottom: 50px;
+  will-change: transform;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #C8A2C8;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.badgeIcon {
+  font-size: 14px;
+}
+
+.headline {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(32px, 4.2vw, 52px);
+  font-weight: 800;
+  color: #3F3A45;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+  perspective: 1000px;
+}
+
+.headlineWord {
+  display: inline-block;
+  will-change: transform, opacity;
+  margin-right: 0.25em;
+}
+
+.highlightWord {
+  color: #B388FF;
+  display: inline-block;
+}
+
+.subheading {
+  font-family: 'Manrope', sans-serif;
+  font-size: 15px;
+  color: #817783;
+  max-width: 520px;
+  margin: 0 auto;
+  line-height: 1.65;
+  font-weight: 400;
+}
+
+.subheadingHighlight {
+  color: #B388FF;
+  font-weight: 600;
+}
+
+/* ── Rope & Cards Container ───────────────────── */
+.ropeArea {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  min-height: 420px;
+  margin-bottom: 10px;
+  mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+}
+
+/* Rope SVG */
+.ropeSvg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  pointer-events: none;
+  z-index: 1;
+  overflow: visible;
+}
+
+.ropePath {
+  fill: none;
+  stroke: rgba(210, 170, 150, 0.5);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.08));
+}
+
+/* Cards Marquee Track */
+.cardsRow {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: flex-start;
+  gap: 36px;
+  padding-top: 36px;
+  width: max-content;
+  animation: marqueeScroll 45s linear infinite;
+}
+
+.ropeArea:hover .cardsRow {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ── Hanging Card ──────────────────────────────── */
+.hangingCard {
+  position: relative;
+  width: 240px;
+  flex-shrink: 0;
+  transform-origin: top center;
+  will-change: transform;
+  cursor: pointer;
+  transition: filter 0.4s ease;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Clip */
+.clip {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 24px;
+  z-index: 10;
+  transition: transform 0.3s ease;
+}
+
+.clipBody {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #48BB78 0%, #38A169 100%);
+  border-radius: 3px 3px 2px 2px;
+  box-shadow: 0 2px 6px rgba(72, 187, 120, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.4);
+  position: relative;
+}
+
+.clipBody::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+/* String from clip to rope */
+.clipString {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  width: 1.5px;
+  height: 20px;
+  background: rgba(180, 150, 130, 0.4);
+  transform: translateX(-50%);
+}
+
+/* Card Body */
+.cardBody {
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.08),
+    0 2px 8px rgba(0, 0, 0, 0.04),
+    0 1px 2px rgba(0, 0, 0, 0.06);
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+
+/* Card Image (70% Card Height) */
+.cardImageWrapper {
+  width: 100%;
+  height: 245px;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 6px;
+}
+
+.cardImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.cardImagePlaceholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56px;
+  background: linear-gradient(145deg, #FFEFEA 0%, #FFD8CF 50%, #FFE8E2 100%);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.06));
+}
+
+
+/* Card Text (30% Card Height with Compact Font Proportions) */
+.cardText {
+  padding: 2px 4px 4px;
+  text-align: center;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.milestoneBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #FF88AD;
+  color: white;
+  font-size: 11px;
+  font-weight: 800;
+  margin-bottom: 3px;
+  box-shadow: 0 2px 8px rgba(255, 136, 173, 0.4), 0 0 12px rgba(200, 162, 200, 0.3);
+}
+
+.cardTitle {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #3F3A45;
+  letter-spacing: -0.01em;
+  margin-bottom: 3px;
+  transition: color 0.3s ease;
+  line-height: 1.2;
+}
+
+.cardDesc {
+  font-family: 'Manrope', sans-serif;
+  font-size: 11.5px;
+  font-weight: 400;
+  color: #817783;
+  line-height: 1.35;
+}
+
+/* ── Hover State ──────────────────────────────── */
+.hangingCard:hover .cardBody {
+  transform: translateY(-12px) scale(1.04);
+  border: 1px solid rgba(200, 162, 200, 0.5);
+  box-shadow:
+    0 20px 50px rgba(200, 162, 200, 0.18),
+    0 8px 20px rgba(255, 136, 173, 0.15),
+    0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.hangingCard:hover .cardImage {
+  transform: scale(1.08);
+}
+
+.hangingCard:hover .cardTitle {
+  color: #C8A2C8;
+}
+
+.hangingCard:hover .clip {
+  transform: translateX(-50%) rotate(-6deg);
+}
+
+/* ── Card Swing Animations ────────────────────── */
+.swing1 { animation: swing1 4.5s ease-in-out infinite; }
+.swing2 { animation: swing2 5.2s ease-in-out 0.3s infinite; }
+.swing3 { animation: swing3 4.8s ease-in-out 0.6s infinite; }
+.swing4 { animation: swing4 5.5s ease-in-out 0.9s infinite; }
+.swing5 { animation: swing5 4.3s ease-in-out 0.4s infinite; }
+.swing6 { animation: swing6 5.0s ease-in-out 0.7s infinite; }
+
+@keyframes swing1 {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(-3deg); }
+}
+@keyframes swing2 {
+  0%, 100% { transform: rotate(3deg); }
+  50% { transform: rotate(5deg); }
+}
+@keyframes swing3 {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(0deg); }
+}
+@keyframes swing4 {
+  0%, 100% { transform: rotate(4deg); }
+  50% { transform: rotate(2deg); }
+}
+@keyframes swing5 {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(-1deg); }
+}
+@keyframes swing6 {
+  0%, 100% { transform: rotate(5deg); }
+  50% { transform: rotate(3deg); }
+}
+
+/* ── Glass Trust Strip ────────────────────────── */
+.trustStrip {
+  position: relative;
+  z-index: 15;
+  width: 100%;
+  max-width: 1160px;
+  margin-top: 10px;
+}
+
+.trustGlass {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border-radius: 999px;
+  padding: 16px 28px;
+  box-shadow:
+    0 10px 40px rgba(200, 162, 200, 0.14),
+    0 2px 8px rgba(0, 0, 0, 0.02);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.trustItem {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 0 24px;
+  border-right: 1px solid rgba(200, 162, 200, 0.2);
+}
+
+.trustItem:last-child {
+  border-right: none;
+}
+
+.trustIcon {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #FFFFFF 65%, #F8F0FC 100%);
+  border: 1.5px solid rgba(230, 210, 240, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow:
+    0 8px 24px rgba(200, 162, 200, 0.25),
+    0 2px 6px rgba(0, 0, 0, 0.03);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+}
+
+.trustItem:hover .trustIcon {
+  transform: scale(1.08) translateY(-2px);
+  box-shadow:
+    0 12px 30px rgba(200, 162, 200, 0.35),
+    0 4px 10px rgba(0, 0, 0, 0.04);
+}
+
+.trustLabel {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #2D3748;
+  line-height: 1.2;
+}
+
+.trustSub {
+  font-size: 12px;
+  font-weight: 500;
+  color: #718096;
+  margin-top: 2px;
+}
+
+/* ── Scroll Indicator ─────────────────────────── */
+.scrollIndicator {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 30px;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+.scrollIndicator:hover {
+  opacity: 1;
+}
+
+.scrollArrow {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(200, 162, 200, 0.15);
+  border: 1px solid rgba(200, 162, 200, 0.3);
+  color: #C8A2C8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  animation: bounceDown 2.5s ease-in-out infinite;
+}
+
+@keyframes bounceDown {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(6px); }
+  60% { transform: translateY(3px); }
+}
+
+.scrollText {
+  font-size: 10px;
+  font-weight: 600;
+  color: #A0AEC0;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ── Responsive ───────────────────────────────── */
+@media (max-width: 1100px) {
+  .cardsRow {
+    gap: 16px;
+  }
+  .hangingCard {
+    width: 170px;
+  }
+}
+
+@media (max-width: 768px) {
+  .cardsRow {
+    flex-wrap: wrap;
+    gap: 24px;
+    padding-top: 20px;
+  }
+  .ropeSvg {
+    display: none;
+  }
+  .hangingCard {
+    width: 160px;
+  }
+  .trustGlass {
+    flex-direction: column;
+    border-radius: 24px;
+    padding: 20px;
+    gap: 16px;
+  }
+}
